@@ -1,0 +1,35 @@
+{% extend 'base.html'}
+{% block content %
+
+<div class="container mt-4">
+    <h2 class="mb-4">Panel de Administración</h2>
+    <a href="{% url 'crear_tarea' %}" class="btn btn-primary mb-3"> Nueva Tarea</a>
+    <table class ="table  table-bordered">
+        <thead class="thead-light">
+            <tr>
+                <th>Nombre</th>
+                <th>Vencimiento</th>
+                <th></th>
+                <th>Estado</th>
+                <th>Asignado</th>
+                <th>Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for t in tareas %}
+            <tr>
+                <td>{{ t.nombre }}</td>
+                <td>{{ t.fecha_vencimiento }}</td>
+                <td>{{ t.prioridad }}</td>
+                <td>{{ t.estado }}</td>
+                <td>{{ t.usuario_asignado.nombres_completos }}</td>
+                <td>
+                    <a href="{% url 'editar_tarea' t.id %}" class="btn btn-warning btn-sm">Editar</a>
+                    <a href="{% url 'eliminar_tarea' t.id %}" class="btn btn-danger btn-sm">Eliminar</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

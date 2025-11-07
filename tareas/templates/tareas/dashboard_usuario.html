@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2> Mis tareas</h2>
+<table class="table table-bordered table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Nombre</th>
+            <th>fecha Vencimiento</th>
+            <th>Prioridad</th>
+            <th>Estado</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for t in tareas %}
+        <tr>
+            <td>{{ t.nombre }}</td>
+            <td>{{ t.fecha_vencimiento }}</td>
+            <td>{{ t.prioridad }}</td>
+            <td>{{ t.estado }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="text-center">No hay tareas disponibles</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
