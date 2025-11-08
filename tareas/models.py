@@ -29,7 +29,7 @@ class tarea(models.Model):
         ('Completo', 'Completada'),
     )
     nombre = models.CharField(max_length=100)
-    fecha_vencimeinto = models.DateField()
+    fecha_vencimiento = models.DateField()
     estado = models.CharField(max_length=20, choices=ESTADO_CHOICES, default='Asignado')
     usuario_asignado = models.ForeignKey(usuario, on_delete=models.CASCADE)
     fecha_creacion = models.DateTimeField(auto_now_add=True)

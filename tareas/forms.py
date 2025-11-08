@@ -5,9 +5,10 @@ from django.contrib.auth.forms import UserCreationForm
 class UsuarioForm(UserCreationForm):
     class Meta:
         model = usuario
-        fields = ['username', 'nombre_completos', 'correo', 'rol', 'password1', 'password2', 'rol']
+        fields = ['nombre_completos', 'correo', 'estado', 'rol']  
+
 
 class TareaForm(forms.ModelForm):
     class Meta:
         model = tarea
-        fields = ['nombre', 'fecha_vencimiento', 'prioridad', 'estado', 'usuario_asignado']
+        fields = ['nombre', 'fecha_vencimiento', 'estado', 'usuario_asignado']  

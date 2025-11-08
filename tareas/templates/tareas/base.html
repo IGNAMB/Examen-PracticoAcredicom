@@ -11,19 +11,26 @@
 <body>  
 
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
-        <div class="container-fluid">
-            <a class="navbar-brand" href="#">Gestor de Tareas</a>
-            <div class="collapse navbar-collapse">
-                <ul class="navbar-nav ms-auto">
-                    <li class="nav-item">
-                        <a href="{% url 'logout' %}">Cerrar Sesión</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+        <!-- Lado izquierdo -->
+        <a class="navbar-brand" href="#">Gestor de Tareas</a>
 
-    <div class="containern mt-4">  
+        <!-- Centro -->
+        <div class="mx-auto text-center">
+            <span class="navbar-text text-white fw-bold fs-5">Acredicom</span>
+        </div>
+
+        <!-- Lado derecho -->
+        <ul class="navbar-nav ms-auto">
+            <li class="nav-item">
+                <a class="nav-link text-white" href="{% url 'logout' %}">Cerrar Sesión</a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+
+    <div class="container mt-4">  
     {% block content %}{% endblock %}
     </div>
 </body>
